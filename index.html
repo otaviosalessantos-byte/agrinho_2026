@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroFuturo Sustentável - Simulador</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.js"></script>
+    
+    <style>
+        :root {
+            --bg-color: #121814;
+            --panel-bg: #1a241f;
+Captura de tela de 2026-06-12 15-56-54            --accent-green: #2ecc71;
+            --accent-blue: #00ffff;
+            --text-color: #e0e6e3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            color: var(--accent-green);
+            font-size: 2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            color: #8a9a91;
+            font-size: 0.9.5rem;
+            margin-top: 5px;
+        }
+
+        .main-container {
+            display: flex;
+            gap: 20px;
+            background: var(--panel-bg);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #2d3d35;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Onde o canvas do p5.js vai ficar */
+        #canvas-container {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #25332a;
+        }
+
+        .sidebar {
+            width: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px;
+        }
+
+        .instruction-card {
+            background: #222e28;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-green);
+            margin-bottom: 15px;
+        }
+
+        .instruction-card h3 {
+            color: var(--accent-blue);
+            font-size: 1rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .instruction-card ul {
+            list-style: none;
+        }
+
+        .instruction-card li {
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            line-height: 1.4;
+            color: #b2c4bb;
+        }
+
+        .tech-footer {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #55665c;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>AgroFuturo: Monitoramento Sustentável</h1>
+        <p>Painel de Controle de Biossegurança e Créditos de Carbono v2.6</p>
+    </header>
+
+    <div class="main-container">
+        <div id="canvas-container"></div>
+
+        <div class="sidebar">
+            <div>
+                <div class="instruction-card">
+                    <h3>Defesa Ecológica</h3>
+                    <ul>
+                        <li>🛸 <b>Mova o mouse</b> para guiar o Drone de monitoramento de lavoura.</li>
+                        <li>⚡ <b>Clique esquerdo</b> para disparar o pulso bio-defensivo nas pragas (pontos vermelhos).</li>
+                    </ul>
+                </div>
+
+                <div class="instruction-card">
+                    <h3>Neutralização de CO₂</h3>
+                    <ul>
+                        <li>🌳 Pressione a <b>[ Barra de Espaço ]</b> para iniciar o plantio de árvores nativas na área de preservação.</li>
+                        <li>⚠️ Manter a sustentabilidade acima de 30% evita sanções ambientais e o colapso do ecossistema.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="instruction-card" style="border-left-color: var(--accent-blue); margin-bottom: 0;">
+                <h3>Diretriz SmartFarm</h3>
+                <li style="font-size: 0.8rem;">O agronegócio moderno exige produtividade em harmonia com a regeneração da biodiversidade local.</li>
+            </div>
+        </div>
+    </div>
+
+    <div class="tech-footer">
+        Sistema Operacional Agrícola Ativo
+    </div>
+
+    <script src="sketch.js"></script>
+    <script>
+        // Ajuste para forçar o p5.js a renderizar dentro da div correta
+        function windowResized() {
+            // Mantém o tamanho fixo definido no setup, mas garante o encaixe
+        }
+    </script>
+</body>
+</html>
